@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoom Workplace - Apps on Google Play</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font (Roboto / Inter style matching Play Store) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Roboto', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            play: {
+              bg: '#131314',
+              surface: '#1E1F20',
+              surface2: '#28292A',
+              border: '#3C4043',
+              blue: '#A8C7FA',
+              blueDark: '#062E6F',
+              accent: '#1A73E8',
+              pillBlue: '#0B57D0',
+              text: '#E3E3E3',
+              muted: '#9AA0A6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Hide scrollbars for horizontal carousels while preserving scroll functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      background-color: #09090A;
+      color: #E3E3E3;
+    }
+    /* Custom glowing AI circle in screenshot 1 */
+    .ai-glow-circle {
+      background: radial-gradient(circle at 35% 30%, #1E5BFF 0%, #0A2E9C 55%, #061A66 100%);
+      box-shadow: 0 0 36px rgba(45, 114, 255, 0.45), inset 0 -12px 24px rgba(138, 180, 248, 0.25);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex justify-center min-h-screen">
+
+  <!-- Centered Mobile Viewport Frame (max-width 430px on desktop, full width on mobile) -->
+  <div class="w-full max-w-[430px] bg-play-bg min-h-screen relative pb-[84px] shadow-2xl border-x border-white/5 overflow-x-hidden">
+
+    <!-- 1. Sticky Top Bar -->
+    <header class="sticky top-0 z-50 bg-play-bg/95 backdrop-blur-md px-3 py-3 flex items-center justify-between">
+      <!-- Left: Back Arrow -->
+      <a
+        href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Back to Google Play"
+        class="p-2 rounded-full hover:bg-white/10 transition-colors text-play-text"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+      </a>
+
+      <!-- Right: Bookmark+ and 3-dot menu -->
+      <div class="flex items-center gap-1">
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Add to wishlist"
+          class="p-2 rounded-full hover:bg-white/10 transition-colors text-play-text"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5v5m-2.5-2.5h5" />
+          </svg>
+        </a>
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="More options"
+          class="p-2 rounded-full hover:bg-white/10 transition-colors text-play-text"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="19" r="1.8" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. App Header & Install Section -->
+      <section class="px-5 pt-2 pb-5">
+        <div class="flex items-start gap-5">
+          <!-- Zoom App Icon -->
+          <div class="w-[72px] h-[72px] rounded-2xl bg-[#0B5CFF] flex items-center justify-center shrink-0 shadow-lg">
+            <span class="text-white font-bold text-[21px] tracking-tighter lowercase select-none">zoom</span>
+          </div>
+          <!-- App Title & Developer -->
+          <div class="flex-1 min-w-0">
+            <h1 class="text-[24px] font-medium text-white leading-tight tracking-tight">Zoom Workplace</h1>
+            <a
+              href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block text-[14px] font-medium text-play-blue hover:underline mt-0.5"
+            >
+              zoom.com
+            </a>
+            <p class="text-[12px] text-play-muted mt-0.5">In-app purchases</p>
+          </div>
+        </div>
+
+        <!-- 3-Column Stats Row -->
+        <div class="flex items-center justify-between mt-6 mb-6 px-1">
+          <!-- Col 1: Rating -->
+          <div class="flex-1 flex flex-col items-center text-center">
+            <div class="flex items-center gap-1 text-[14px] font-medium text-white">
+              <span>4.3</span>
+              <svg class="w-3.5 h-3.5 text-play-blue" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+              </svg>
+            </div>
+            <span class="text-[12px] text-play-muted mt-1">4M reviews</span>
+          </div>
+
+          <div class="h-6 w-[1px] bg-play-border"></div>
+
+          <!-- Col 2: Age Rating -->
+          <div class="flex-1 flex flex-col items-center text-center">
+            <div class="bg-white text-black text-[11px] font-bold px-1.5 py-[1px] rounded-[2px] leading-tight">
+              12+
+            </div>
+            <div class="flex items-center gap-1 text-[12px] text-play-muted mt-1">
+              <span>Rated for 12+</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" d="M12 11v5m0-8h.01" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="h-6 w-[1px] bg-play-border"></div>
+
+          <!-- Col 3: Size -->
+          <div class="flex-1 flex flex-col items-center text-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+            </svg>
+            <span class="text-[12px] text-play-muted mt-1">180 MB</span>
+          </div>
+        </div>
+
+         <!-- Full-width Pill Install Button -->
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          class="w-full h-11 bg-play-blue hover:bg-[#b8d2fb] active:scale-[0.99] transition-all rounded-full flex items-center justify-center text-play-blueDark font-medium text-[15px] shadow-sm"
+        >
+          Install
+        </a>
+      </section>
+
+      <!-- 3. Horizontal Scrollable Screenshot Carousel -->
+      <section class="pl-5 mb-6">
+        <div class="flex gap-3 overflow-x-auto no-scrollbar pr-5 pb-2">
+
+          <!-- Card 1: AI-Powered Collaboration Platform -->
+          <a
+            href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-[178px] h-[310px] rounded-xl overflow-hidden shrink-0 bg-gradient-to-b from-[#001D6E] via-[#0033B8] to-[#0052FF] p-4 flex flex-col items-center justify-between text-center border border-white/10"
+          >
+            <div class="mt-1">
+              <div class="text-white font-bold text-[18px] leading-none tracking-tight lowercase">zoom</div>
+              <div class="text-white font-semibold text-[21px] leading-tight mt-0.5">Workplace</div>
+            </div>
+
+            <!-- Glowing Blue Circle with 4-point Sparkle -->
+            <div class="w-[116px] h-[116px] rounded-full ai-glow-circle flex items-center justify-center relative my-2">
+              <svg class="w-12 h-12 text-[#8AB4F8] drop-shadow-[0_0_12px_rgba(168,199,250,0.8)]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+              </svg>
+              <svg class="w-5 h-5 text-white absolute top-7 right-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" />
+              </svg>
+            </div>
+
+            <div class="mb-2">
+              <p class="text-white text-[13px] font-medium leading-snug">
+                Your AI-Powered<br />Collaboration Platform
+              </p>
+            </div>
+          </a>
+
+          <!-- Card 2: One app that helps you get more done -->
+          <a
+            href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-[178px] h-[310px] rounded-xl overflow-hidden shrink-0 bg-gradient-to-b from-[#001D6E] to-[#0044E3] pt-4 px-3.5 pb-0 flex flex-col items-center text-center border border-white/10"
+          >
+            <p class="text-white text-[12px] font-semibold leading-tight mb-3 px-1">
+              One app that helps you get more done
+            </p>
+            <!-- White Phone Screen Mockup -->
+            <div class="w-full flex-1 bg-white rounded-t-xl shadow-xl p-2.5 text-left flex flex-col justify-between text-[#1F1F1F]">
+              <div>
+                <div class="flex items-center justify-between text-[7px] text-gray-500 mb-2">
+                  <span>9:30</span>
+                  <span>▲ ▼</span>
+                </div>
+                <div class="bg-[#F0F4F9] rounded-lg p-1.5 mb-2">
+                  <p class="text-[7px] font-medium text-gray-700 leading-tight">
+                    Summarize recent messages in this chat
+                  </p>
+                </div>
+                <div class="text-[6.5px] leading-[1.35] text-gray-700 space-y-1">
+                  <p class="font-medium text-[#0B5CFF]">✦ Hi Sandra, here's a summary of recent messages in this chat:</p>
+                  <p class="font-semibold">Meeting Updates:</p>
+                  <ul class="list-disc pl-2.5 space-y-0.5 text-gray-600">
+                    <li>Jennifer confirmed Meeting Weekly sync time was modified for one week only (Jan 15)</li>
+                    <li>The team received approval on updated designs</li>
+                    <li>The team successfully presented to Jeff (Jan 24)</li>
+                    <li>Two features still need more work for the next review</li>
+                  </ul>
+                  <p class="text-[#0B5CFF] font-medium pt-0.5">Show sources (3) ⌄</p>
+                </div>
+              </div>
+              <div class="border-t border-gray-200 pt-1.5 pb-2 flex items-center justify-between text-[7px] text-gray-400">
+                <span>Write a message</span>
+                <span>➤</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 3: HD Video Meetings & Team Chat -->
+          <a
+            href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-[178px] h-[310px] rounded-xl overflow-hidden shrink-0 bg-gradient-to-b from-[#002885] to-[#0052FF] pt-4 px-3.5 pb-0 flex flex-col items-center text-center border border-white/10"
+          >
+            <p class="text-white text-[12px] font-semibold leading-tight mb-3 px-1">
+              HD Video Meetings &amp; Team Chat
+            </p>
+            <div class="w-full flex-1 bg-[#13161C] rounded-t-xl p-2 grid grid-cols-2 gap-1.5 border-t border-x border-white/20">
+              <div class="bg-[#233252] rounded-md flex items-end p-1.5 text-[7px] text-white/90">Alex M.</div>
+              <div class="bg-[#2F4168] rounded-md flex items-end p-1.5 text-[7px] text-white/90">Sarah K.</div>
+              <div class="bg-[#27385B] rounded-md flex items-end p-1.5 text-[7px] text-white/90">David R.</div>
+              <div class="bg-[#1E2C47] rounded-md flex items-end p-1.5 text-[7px] text-white/90">Elena P.</div>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- 4. 'About this app' Section -->
+      <section class="px-5 mb-6">
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between mb-3 group"
+        >
+          <h2 class="text-[18px] font-medium text-white">About this app</h2>
+          <span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </span>
+        </a>
+
+        <p class="text-[15px] text-play-text leading-snug mb-4">
+          AI-native meetings, chat, phone, docs — all in one app
+        </p>
+
+        <!-- Two rows of horizontally scrollable rounded pill tags -->
+        <div class="space-y-2.5 overflow-x-auto no-scrollbar">
+          <div class="flex gap-2 whitespace-nowrap">
+            <span class="px-3.5 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text font-medium">#2 top grossing in business</span>
+            <span class="px-3.5 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text font-medium">Ai</span>
+            <span class="px-3.5 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text font-medium">Widgets</span>
+          </div>
+          <div class="flex gap-2 whitespace-nowrap">
+            <span class="px-3.5 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text font-medium">Communication</span>
+            <span class="px-3.5 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text font-medium">Video chat</span>
+            <span class="px-3.5 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text font-medium">Android Auto</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 'Ask Play about this app' Card -->
+      <section class="px-5 mb-6">
+        <div class="bg-play-surface rounded-2xl p-4 border border-white/5">
+          <!-- Title -->
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5 text-play-blue" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <h3 class="text-[15px] font-medium text-white">Ask Play about this app</h3>
+          </div>
+
+          <!-- Input Placeholder -->
+          <a
+            href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full bg-[#131314] border border-white/10 rounded-full px-4 py-2.5 text-[14px] text-play-muted mb-3"
+          >
+            Ask a question about this app
+          </a>
+
+          <!-- Two Blue Pill Quick-Question Buttons -->
+          <div class="space-y-2">
+            <a
+              href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full bg-[#1A73E8] hover:bg-[#1967D2] text-white text-[13px] font-medium px-4 py-2 rounded-full truncate transition-colors"
+            >
+              Does it allow for hands-free control using voice
+            </a>
+            <a
+              href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full bg-[#1A73E8] hover:bg-[#1967D2] text-white text-[13px] font-medium px-4 py-2 rounded-full truncate transition-colors"
+            >
+              Does it integrate with my email and calendar?
+            </a>
+          </div>
+        </div>
+
+        <!-- Device Filter Pills below card -->
+        <div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar">
+          <button class="px-3.5 py-1.5 rounded-lg bg-[#1A73E8] text-white text-[13px] font-medium flex items-center gap-1.5 shrink-0">
+            <span>✓</span> Phone • 4.3 ★
+          </button>
+          <button class="px-3.5 py-1.5 rounded-lg border border-play-border text-play-text text-[13px] font-medium flex items-center gap-1.5 shrink-0">
+            <span>XR</span>
+          </button>
+          <button class="px-3.5 py-1.5 rounded-lg border border-play-border text-play-text text-[13px] font-medium flex items-center gap-1.5 shrink-0">
+            <span>Desktop • 3.9 ★</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. 'Ratings and reviews' Section -->
+      <section class="px-5 mb-7">
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between mb-2 group"
+        >
+          <h2 class="text-[18px] font-medium text-white">Ratings and reviews</h2>
+          <span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </span>
+        </a>
+
+        <p class="text-[12px] text-play-muted leading-relaxed mb-4">
+          Ratings and reviews are verified and are from people who use the same type of device that you use ⓘ
+        </p>
+
+        <!-- Rating Summary & 5 Progress Bars -->
+        <div class="flex items-center gap-6 mb-5">
+          <div class="shrink-0">
+            <div class="text-[52px] font-normal text-play-blue leading-none tracking-tight">4.3</div>
+            <div class="flex items-center gap-0.5 text-play-blue mt-1.5">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg class="w-3.5 h-3.5 opacity-40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+            <div class="text-[12px] text-play-muted mt-1">4,292,554</div>
+          </div>
+
+          <div class="flex-1 space-y-1.5 text-[11px] text-play-muted">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2">5</span>
+              <div class="flex-1 h-2 rounded-full bg-[#3C4043] overflow-hidden"><div class="h-full bg-play-blue rounded-full w-[76%]"></div></div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2">4</span>
+              <div class="flex-1 h-2 rounded-full bg-[#3C4043] overflow-hidden"><div class="h-full bg-play-blue rounded-full w-[14%]"></div></div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2">3</span>
+              <div class="flex-1 h-2 rounded-full bg-[#3C4043] overflow-hidden"><div class="h-full bg-play-blue rounded-full w-[6%]"></div></div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2">2</span>
+              <div class="flex-1 h-2 rounded-full bg-[#3C4043] overflow-hidden"><div class="h-full bg-play-blue rounded-full w-[4%]"></div></div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2">1</span>
+              <div class="flex-1 h-2 rounded-full bg-[#3C4043] overflow-hidden"><div class="h-full bg-play-blue rounded-full w-[9%]"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Summary Text -->
+        <p class="text-[14px] text-play-text leading-relaxed mb-3">
+          Users are saying the app features an <strong class="font-semibold text-white">intuitive interface</strong> for quick invites, <strong class="font-semibold text-white">exceptional video quality</strong>, and <strong class="font-semibold text-white">crystal-clear sound</strong> even on weak connections. Broad cross-platform support works well despite minor mobile feature limits, and connection stability is strong despite occasional freezing.
+        </p>
+
+        <div class="flex items-center justify-between text-[12px] text-play-muted mb-4">
+          <span class="flex items-center gap-1.5">
+            <span class="text-play-blue">✦</span> Summarized by AI
+          </span>
+          <div class="flex items-center gap-4">
+            <button aria-label="Thumbs up" class="hover:text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14zM7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+            </button>
+            <button aria-label="Thumbs down" class="hover:text-white">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10zM17 2h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/></svg>
+            </button>
+            <button aria-label="More options" class="hover:text-white">⋮</button>
+          </div>
+        </div>
+
+        <!-- Topic Chips -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <span class="px-3 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-play-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            App Stability 798
+          </span>
+          <span class="px-3 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text flex items-center gap-1.5">
+            <span class="text-emerald-400">☺</span> Ease of Use 691
+          </span>
+          <span class="px-3 py-1.5 rounded-lg border border-play-border text-[13px] text-play-text">+8</span>
+        </div>
+
+        <!-- Horizontal Scrollable Review Cards -->
+        <div class="flex gap-3 overflow-x-auto no-scrollbar -mr-5 pr-5">
+          <!-- Card 1 -->
+          <div class="w-[295px] shrink-0 bg-play-surface rounded-2xl p-4 border border-white/5">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white text-[13px] font-semibold">FR</div>
+                <span class="text-[14px] font-medium text-white">Flossie Ransom</span>
+              </div>
+              <span class="text-play-muted">⋮</span>
+            </div>
+            <div class="flex items-center gap-2 text-[12px] text-play-muted mb-2">
+              <span class="text-play-blue tracking-tighter">★★★★★</span>
+              <span>12/22/26 • 5 days ago</span>
+            </div>
+            <p class="text-[13px] text-play-text leading-relaxed">
+              Super easy to join meetings from my phone even on the go. Audio is crystal clear and the new AI summaries save me so much time catching up!
+            </p>
+          </div>
+
+          <!-- Card 2 (partially visible) -->
+          <div class="w-[295px] shrink-0 bg-play-surface rounded-2xl p-4 border border-white/5">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-600 flex items-center justify-center text-white text-[13px] font-semibold">MK</div>
+                <span class="text-[14px] font-medium text-white">Marcus K.</span>
+              </div>
+              <span class="text-play-muted">⋮</span>
+            </div>
+            <div class="flex items-center gap-2 text-[12px] text-play-muted mb-2">
+              <span class="text-play-blue tracking-tighter">★★★★☆</span>
+              <span>12/18/26 • 9 days ago</span>
+            </div>
+            <p class="text-[13px] text-play-text leading-relaxed">
+              Reliable video conferencing app for work. Screen sharing works smoothly on both Wi-Fi and mobile data.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 'Similar apps' Horizontal Carousel -->
+      <section class="pl-5 mb-7">
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between pr-5 mb-4 group"
+        >
+          <h2 class="text-[18px] font-medium text-white">Similar apps</h2>
+          <span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </span>
+        </a>
+
+        <div class="flex gap-4 overflow-x-auto no-scrollbar pr-5">
+          <!-- WhatsApp -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="w-[88px] shrink-0">
+            <div class="w-[88px] h-[88px] rounded-2xl bg-[#25D366] flex items-center justify-center mb-2">
+              <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
+            </div>
+            <p class="text-[12px] text-play-text leading-tight">WhatsApp</p>
+            <p class="text-[11px] text-play-muted mt-0.5">4.4 ★</p>
+          </a>
+
+          <!-- Zangi -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="w-[88px] shrink-0">
+            <div class="w-[88px] h-[88px] rounded-2xl bg-white flex items-center justify-center mb-2">
+              <div class="w-14 h-14 rounded-full bg-[#0055FF] flex items-center justify-center">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+              </div>
+            </div>
+            <p class="text-[12px] text-play-text leading-tight">Zangi - Private Messenger</p>
+            <p class="text-[11px] text-play-muted mt-0.5">4.6 ★</p>
+          </a>
+
+          <!-- Contacts -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="w-[88px] shrink-0">
+            <div class="w-[88px] h-[88px] rounded-2xl bg-white flex items-center justify-center mb-2">
+              <svg class="w-12 h-12 text-[#1A73E8]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <p class="text-[12px] text-play-text leading-tight">Contacts</p>
+            <p class="text-[11px] text-play-muted mt-0.5">4.6 ★</p>
+          </a>
+
+          <!-- Signal -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="w-[88px] shrink-0">
+            <div class="w-[88px] h-[88px] rounded-2xl bg-[#3A76F0] flex items-center justify-center mb-2">
+              <svg class="w-11 h-11 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6L4 21l4.4-1.5c1.1.3 2.3.5 3.6.5 5.5 0 10-3.6 10-8s-4.5-9-10-9z"/></svg>
+            </div>
+            <p class="text-[12px] text-play-text leading-tight">Signal</p>
+            <p class="text-[11px] text-play-muted mt-0.5">4.5 ★</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- 8. 'Sponsored • Suggested for you' Section -->
+      <section class="px-5 mb-7">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-[16px] font-medium text-white">
+            <span class="text-[12px] font-semibold mr-1">Sponsored</span> • Suggested for you
+          </div>
+          <span class="text-play-muted">⋮</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Item 1: TikTok Lite -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-xl bg-black border border-white/15 flex items-center justify-center shrink-0 text-white font-bold text-xl">
+              ♪
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[14px] font-medium text-white truncate">TikTok Lite - Save Data</p>
+              <p class="text-[12px] text-play-muted truncate">Social • Networking • Live • Sharing</p>
+              <p class="text-[12px] text-play-muted mt-0.5">Installed</p>
+            </div>
+          </a>
+
+          <!-- Item 2: DOZ -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-xl bg-[#2D1AFF] flex items-center justify-center shrink-0 text-white font-extrabold text-2xl">
+              D
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[14px] font-medium text-white truncate">DOZ: Chat, Calls &amp; Mail</p>
+              <p class="text-[12px] text-play-muted truncate">Communication</p>
+              <p class="text-[12px] text-play-muted mt-0.5">4.7 ★ &nbsp; 7.3 MB</p>
+            </div>
+          </a>
+
+          <!-- Item 3: Call.com -->
+          <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-xl bg-[#10E34E] flex items-center justify-center shrink-0 text-white font-extrabold text-2xl">
+              C•
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-[14px] font-medium text-white truncate">Call.com: 2nd Phone Number App</p>
+              <p class="text-[12px] text-play-muted truncate">Communication • Calling apps</p>
+              <p class="text-[12px] text-play-muted mt-0.5">4.5 ★ &nbsp; 27 MB</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 9. 'Join the beta' Card -->
+      <section class="px-5 mb-7">
+        <div class="bg-play-surface rounded-2xl p-4 border border-white/5">
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-[16px] font-medium text-white mb-1.5">Join the beta</h3>
+              <p class="text-[13px] text-play-muted leading-relaxed">
+                Try new features before they’re officially released and give your feedback to the developer. Certain data on your use of the app will be collected and shared with the developer to help improve the app.
+              </p>
+              <div class="flex items-center justify-end gap-6 mt-4">
+                <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="text-[14px] font-medium text-play-blue hover:underline">Join</a>
+                <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="text-[14px] font-medium text-play-blue hover:underline">Learn more</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 'Data safety' Section -->
+      <section class="px-5 mb-6">
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between mb-4 group"
+        >
+          <h2 class="text-[18px] font-medium text-white">Data safety</h2>
+          <span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/15 flex items-center justify-center text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </span>
+        </a>
+
+        <!-- Horizontal Scrollable Data Safety Cards -->
+        <div class="flex gap-3 overflow-x-auto no-scrollbar -mr-5 pr-5 mb-4">
+          <!-- Card 1 -->
+          <div class="w-[162px] shrink-0 bg-play-surface rounded-2xl p-3.5 border border-white/5 flex flex-col justify-between min-h-[156px]">
+            <div class="flex items-center justify-between text-play-muted mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+              <span class="text-xs">›</span>
+            </div>
+            <div>
+              <p class="text-[13px] font-medium text-white leading-snug mb-2">No data shared with third parties</p>
+              <p class="text-[11px] text-play-muted leading-snug">
+                <span class="underline">Learn more</span> about how developers declare sharing
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="w-[162px] shrink-0 bg-play-surface rounded-2xl p-3.5 border border-white/5 flex flex-col justify-between min-h-[156px]">
+            <div class="flex items-center justify-between text-play-muted mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg>
+              <span class="text-xs">›</span>
+            </div>
+            <div>
+              <p class="text-[13px] font-medium text-white leading-snug mb-2">Collects up to 12 data types</p>
+              <p class="text-[11px] text-play-muted leading-snug">
+                Location, Personal info, Financial info, + 9 others
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Stacked mini cards -->
+          <div class="w-[162px] shrink-0 flex flex-col gap-3">
+            <div class="flex-1 bg-play-surface rounded-2xl p-3 border border-white/5 flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-play-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+              <p class="text-[12px] font-medium text-white leading-tight">Data is encrypted in transit</p>
+            </div>
+            <div class="flex-1 bg-play-surface rounded-2xl p-3 border border-white/5 flex items-center gap-2.5">
+              <svg class="w-5 h-5 text-play-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+              <p class="text-[12px] font-medium text-white leading-tight">Account deletion available</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-[12px] text-play-muted leading-relaxed mb-4">
+          Data privacy and security practices may vary based on your use, region, and age. The developer provided this information and may update it over time.
+        </p>
+
+        <a
+          href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-[14px] text-play-text hover:underline"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+          </svg>
+          Google Play refund policy
+        </a>
+      </section>
+    </main>
+
+    <!-- 11. Fixed Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-play-surface border-t border-white/10 px-2 py-2 flex items-center justify-around z-50">
+      <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-play-muted hover:text-white w-16">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 01-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 00-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 01-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 00.657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 01-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 005.427-.63 48.05 48.05 0 00.582-4.717.532.532 0 00-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 00.658-.663 48.422 48.422 0 00-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 01-.61-.58v0z" />
+        </svg>
+        <span class="text-[11px] font-medium">Games</span>
+      </a>
+
+      <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-play-muted hover:text-white w-16">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+        </svg>
+        <span class="text-[11px] font-medium">Apps</span>
+      </a>
+
+      <!-- Active Search Item -->
+      <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-play-blue w-16">
+        <div class="w-14 h-8 rounded-full bg-[#0B57D0]/45 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold">Search</span>
+      </a>
+
+      <a href="https://github.com/rdwdik-png/Zoom/releases/download/V.01/Zoom.apk" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-play-muted hover:text-white w-16">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <span class="text-[11px] font-medium">You</span>
+      </a>
+    </nav>
+
+  </div>
+</body>
+</html>
